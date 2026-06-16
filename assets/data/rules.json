@@ -1,0 +1,91 @@
+{
+  "rules": [
+    {
+      "code": "HJT-AC-001",
+      "name": "空调机位靠窗可维护性审查",
+      "discipline": "建筑",
+      "category": "功能与维护",
+      "severity": "high",
+      "clause": "企业住宅设计红线：空调机位应具备可维护通道，距离可开启窗不宜过远。",
+      "responsible_role": "建筑专业负责人",
+      "check": "air_conditioner_window_distance",
+      "params": {
+        "max_distance_to_window_mm": 900
+      }
+    },
+    {
+      "code": "HJT-PK-002",
+      "name": "停车位有效净宽审查",
+      "discipline": "建筑",
+      "category": "货值保护",
+      "severity": "critical",
+      "clause": "住宅项目车位销售质控规则：扣除柱、消防箱等障碍后净宽不应小于 2400 mm。",
+      "responsible_role": "建筑专业负责人",
+      "check": "parking_net_width",
+      "params": {
+        "min_net_width_mm": 2400
+      }
+    },
+    {
+      "code": "HJT-FR-003",
+      "name": "消火栓门扇遮挡审查",
+      "discipline": "消防",
+      "category": "消防安全",
+      "severity": "critical",
+      "clause": "建筑消防设施可达性规则：门扇开启后不得遮挡消火栓箱。",
+      "responsible_role": "消防专业负责人",
+      "check": "hydrant_door_swing",
+      "params": {
+        "min_clearance_mm": 300
+      }
+    },
+    {
+      "code": "HJT-QA-004",
+      "name": "卫生间与卧室竖向叠置风险",
+      "discipline": "建筑",
+      "category": "客诉风险",
+      "severity": "high",
+      "clause": "住宅品质管控规则：卫生间不宜布置在下层卧室床头上方。",
+      "responsible_role": "建筑专业负责人",
+      "check": "bathroom_over_bedroom",
+      "params": {}
+    },
+    {
+      "code": "HJT-QA-005",
+      "name": "电梯门正对入户门风险",
+      "discipline": "建筑",
+      "category": "交付体验",
+      "severity": "medium",
+      "clause": "住宅交付体验规则：电梯门不宜与入户门形成直接正对关系。",
+      "responsible_role": "建筑专业负责人",
+      "check": "elevator_faces_entry",
+      "params": {}
+    },
+    {
+      "code": "HJT-ST-006",
+      "name": "梁下净高不足审查",
+      "discipline": "结构/机电",
+      "category": "错碰缺",
+      "severity": "high",
+      "clause": "综合净高控制规则：主要通行空间梁下净高不应低于 2200 mm。",
+      "responsible_role": "结构/机电负责人",
+      "check": "beam_clear_height",
+      "params": {
+        "min_clear_height_mm": 2200
+      }
+    },
+    {
+      "code": "HJT-CV-007",
+      "name": "小样本构件识别置信度复核",
+      "discipline": "算法质控",
+      "category": "主动学习",
+      "severity": "low",
+      "clause": "模型质量闭环规则：低置信度构件应进入人工确认和样本回流。",
+      "responsible_role": "算法质控工程师",
+      "check": "shower_variant_recognition",
+      "params": {
+        "min_confidence": 0.82
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "pilot_projects": [
+    {
+      "name": "*畔项目",
+      "area_m2": 19000,
+      "sheets": 393,
+      "review_date": "2025-06",
+      "ai_rule_hits": 42,
+      "issue_locations": 592,
+      "review_hours": 19
+    },
+    {
+      "name": "**苑项目",
+      "area_m2": 131000,
+      "sheets": 502,
+      "review_date": "2025-08",
+      "ai_rule_hits": 45,
+      "issue_locations": 2639,
+      "review_hours": 25
+    },
+    {
+      "name": "***花园项目",
+      "area_m2": 306921,
+      "sheets": 796,
+      "review_date": "2025-11",
+      "ai_rule_hits": 50,
+      "issue_locations": 1322,
+      "review_hours": 20
+    }
+  ],
+  "market_position": {
+    "deployment": ["SaaS 订阅", "项目制服务", "私有化部署"],
+    "target_customers": ["房地产开发商", "建筑设计院", "政府监管与审查机构"],
+    "value_points": ["零门槛即传即审", "适配 2D CAD 图纸习惯", "结构化质量数据沉淀"]
+  },
+  "product_metrics": {
+    "average_review_hours": 21,
+    "average_sheets": 564,
+    "average_issue_locations": 1518,
+    "supported_workflow": ["感知", "认知", "决策", "报告", "反馈"]
+  }
+}
+

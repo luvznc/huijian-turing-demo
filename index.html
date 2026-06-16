@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>慧建图灵 AI 施工图审查工作台</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">HT</div>
+          <div>
+            <h1>慧建图灵</h1>
+            <p>AI 建筑施工图智能审查与质控平台</p>
+          </div>
+        </div>
+
+        <div class="project-strip">
+          <div>
+            <span class="field-label">项目</span>
+            <strong id="project-name">-</strong>
+          </div>
+          <div>
+            <span class="field-label">阶段</span>
+            <strong id="project-phase">施工图审查</strong>
+          </div>
+          <div>
+            <span class="field-label">图纸</span>
+            <strong id="sheet-count">-</strong>
+          </div>
+          <div>
+            <span class="field-label">状态</span>
+            <strong id="service-status">连接中</strong>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <label class="button secondary">
+            <input id="drawing-file" type="file" accept=".json,.dwg,.dxf,.pdf" />
+            上传
+          </label>
+          <button id="run-demo" class="button secondary" type="button">样例</button>
+          <button id="presentation-toggle" class="button accent" type="button">演示模式</button>
+          <button id="export-report" class="button primary" type="button">报告</button>
+        </div>
+      </header>
+
+      <aside class="left-rail">
+        <section class="panel project-panel">
+          <div class="panel-title">
+            <h2>图纸目录</h2>
+            <span id="drawing-discipline">-</span>
+          </div>
+          <div id="sheet-list" class="sheet-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>专业筛选</h2>
+            <span id="discipline-count">-</span>
+          </div>
+          <div id="discipline-tabs" class="segmented"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>图层控制</h2>
+            <span id="layer-count">-</span>
+          </div>
+          <div id="layer-list" class="layer-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>审查流程</h2>
+            <span>闭环进度</span>
+          </div>
+          <div id="workflow-list" class="workflow-list"></div>
+        </section>
+      </aside>
+
+      <main class="review-desk">
+        <section id="showcase" class="showcase-panel"></section>
+
+        <section id="demo-storyline" class="demo-storyline"></section>
+
+        <section class="metric-band" id="kpis"></section>
+
+        <section class="cad-shell">
+          <div class="cad-toolbar">
+            <div class="tool-group">
+              <button id="zoom-out" class="tool-button" type="button" title="缩小">-</button>
+              <button id="zoom-reset" class="tool-button" type="button" title="适合窗口">1:1</button>
+              <button id="zoom-in" class="tool-button" type="button" title="放大">+</button>
+            </div>
+            <div class="tool-group">
+              <button class="tool-button active" type="button" data-view-mode="review">审查</button>
+              <button class="tool-button" type="button" data-view-mode="compare">叠图</button>
+              <button class="tool-button" type="button" data-view-mode="measure">测量</button>
+            </div>
+            <div class="cad-title">
+              <strong id="drawing-name">-</strong>
+              <span id="cad-scale">-</span>
+            </div>
+          </div>
+          <div id="drawing-legend" class="drawing-legend"></div>
+          <div id="drawing-viewer" class="drawing-viewer"></div>
+          <div class="cad-statusbar">
+            <span id="cursor-position">X 304920 / Y 178511</span>
+            <span id="selected-object">未选择对象</span>
+            <span id="review-clock">AI 审查耗时 -</span>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>规则命中</h2>
+              <span id="pipeline-pass-rate">-</span>
+            </div>
+            <div id="pipeline" class="pipeline"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h2>质控统计</h2>
+              <span>试点数据</span>
+            </div>
+            <div id="pilot-chart" class="pilot-chart"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h2>风险热力</h2>
+              <span>专业分布</span>
+            </div>
+            <div id="risk-heatmap" class="risk-heatmap"></div>
+          </div>
+        </section>
+
+        <section class="panel rule-panel">
+          <div class="panel-title">
+            <h2>审查依据与规则库</h2>
+            <span id="rule-count">-</span>
+          </div>
+          <div id="rule-table" class="rule-table"></div>
+        </section>
+      </main>
+
+      <aside class="right-rail">
+        <section class="panel issue-board">
+          <div class="panel-title">
+            <h2>问题队列</h2>
+            <span id="issue-count">-</span>
+          </div>
+          <div class="issue-filters">
+            <button class="filter-button active" data-severity="all" type="button">全部</button>
+            <button class="filter-button" data-severity="critical" type="button">严重</button>
+            <button class="filter-button" data-severity="high" type="button">高</button>
+            <button class="filter-button" data-severity="medium" type="button">中</button>
+          </div>
+          <div id="issue-list" class="issue-list"></div>
+        </section>
+
+        <section class="panel inspector">
+          <div class="panel-title">
+            <h2>问题详情</h2>
+            <span id="feedback-status">待处理</span>
+          </div>
+          <div id="issue-detail" class="issue-detail"></div>
+        </section>
+
+        <section class="panel story-panel">
+          <div class="panel-title">
+            <h2>一眼看懂</h2>
+            <span>评委解读</span>
+          </div>
+          <div id="issue-story" class="issue-story"></div>
+        </section>
+
+        <section class="panel presenter-panel">
+          <div class="panel-title">
+            <h2>路演讲解台</h2>
+            <span id="presenter-status">手动浏览</span>
+          </div>
+          <div id="presenter-script" class="presenter-script"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>空间语义关系</h2>
+            <span id="graph-count">-</span>
+          </div>
+          <div id="graph-list" class="graph-list"></div>
+        </section>
+
+        <section class="panel assistant-panel">
+          <div class="panel-title">
+            <h2>审图助手</h2>
+            <span>规则问答</span>
+          </div>
+          <form id="assistant-form" class="assistant-form">
+            <input
+              id="assistant-input"
+              type="text"
+              value="这条问题的审查依据和整改建议是什么？"
+              aria-label="审图助手问题"
+            />
+            <button type="submit">问</button>
+          </form>
+          <div id="assistant-answer" class="assistant-answer"></div>
+        </section>
+      </aside>
+    </div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

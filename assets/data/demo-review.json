@@ -1,0 +1,899 @@
+{
+  "review_id": "HJT-20260616031831",
+  "generated_at": "2026-06-16T03:18:31.366980+00:00",
+  "project": {
+    "name": "慧建图灵 AI 建筑施工图智能审查与质控平台",
+    "owner": "演示项目",
+    "phase": "施工图审查",
+    "version": "V1.0 评审版"
+  },
+  "drawing": {
+    "name": "慧建图灵住宅二层平面图样例",
+    "discipline": "建筑/结构/机电",
+    "sheet_count": 502,
+    "area_m2": 131000,
+    "canvas": {
+      "width": 1200,
+      "height": 760,
+      "scale": "1:100"
+    },
+    "sheets": [
+      {
+        "code": "A-201",
+        "name": "二层平面图",
+        "discipline": "建筑",
+        "status": "已审查",
+        "issue_count": 5
+      },
+      {
+        "code": "B-101",
+        "name": "地下车库平面图",
+        "discipline": "建筑",
+        "status": "已审查",
+        "issue_count": 1
+      },
+      {
+        "code": "M-301",
+        "name": "地下车库综合图",
+        "discipline": "机电/结构",
+        "status": "已审查",
+        "issue_count": 1
+      }
+    ],
+    "layers": [
+      {
+        "id": "base",
+        "name": "CAD 底图",
+        "count": 5,
+        "visible": true
+      },
+      {
+        "id": "space",
+        "name": "空间分割",
+        "count": 5,
+        "visible": true
+      },
+      {
+        "id": "object",
+        "name": "构件识别",
+        "count": 12,
+        "visible": true
+      },
+      {
+        "id": "issue",
+        "name": "问题标注",
+        "count": 7,
+        "visible": true
+      },
+      {
+        "id": "relation",
+        "name": "语义关系",
+        "count": 4,
+        "visible": false
+      }
+    ],
+    "review_workflow": [
+      {
+        "name": "图纸接收",
+        "status": "done",
+        "time": "09:12"
+      },
+      {
+        "name": "AI 解析",
+        "status": "done",
+        "time": "09:18"
+      },
+      {
+        "name": "规则审查",
+        "status": "done",
+        "time": "09:27"
+      },
+      {
+        "name": "专业复核",
+        "status": "active",
+        "time": "待处理"
+      },
+      {
+        "name": "整改闭环",
+        "status": "todo",
+        "time": "未开始"
+      }
+    ]
+  },
+  "pipeline": {
+    "input": "DWG/DXF/PDF drawing package",
+    "perception": {
+      "detected_objects": 12,
+      "segmented_spaces": 5,
+      "recognized_text_blocks": 2,
+      "model_family": "Cascade R-CNN + semantic segmentation demo",
+      "cad_parser": "DXF/DWG vector parser demo contract",
+      "average_confidence": 0.892
+    },
+    "knowledge_graph": {
+      "nodes": 17,
+      "edges": 12,
+      "relations": {
+        "inside": 8,
+        "faces": 1,
+        "overlaps_below": 1,
+        "blocked_by_swing": 1,
+        "far_from": 1
+      }
+    },
+    "rule_engine": {
+      "executed_rules": 7,
+      "passed_rules": 0,
+      "pass_rate": 0.0
+    }
+  },
+  "issues": [
+    {
+      "rule_code": "HJT-AC-001",
+      "rule_name": "空调机位靠窗可维护性审查",
+      "severity": "high",
+      "category": "功能与维护",
+      "discipline": "建筑",
+      "clause": "企业住宅设计红线：空调机位应具备可维护通道，距离可开启窗不宜过远。",
+      "object_id": "ac-01",
+      "object_label": "空调机位",
+      "sheet": "二层平面图",
+      "bbox": {
+        "x": 365,
+        "y": 112,
+        "w": 54,
+        "h": 46
+      },
+      "coordinate": {
+        "x": 304920,
+        "y": 178511
+      },
+      "evidence": "空调机位距可开启窗约 1320 mm，超过建议阈值 900 mm。",
+      "suggestion": "将空调机位调整至靠近窗侧，或补充可维护通道与排水组织说明。",
+      "estimated_cost_yuan": 12000,
+      "confidence": 0.94,
+      "review_status": "pending",
+      "responsible_role": "建筑专业负责人",
+      "cad_layer": "A-EQUIP-AC",
+      "source": "AI 自动审查",
+      "plain_language": "空调机位离窗太远，后期安装和维修可能够不到。",
+      "why_it_matters": "如果施工后才发现，往往需要拆改外立面或重新组织排水，单处返工成本很高。 本样例预计可避免约 12,000 元影响。",
+      "before_state": "机位远离可开启窗，维护路径不清楚。",
+      "after_state": "机位靠近窗侧，人员可安全安装和维修。",
+      "visual_hint": "看空调机位与可开启窗之间的距离标注。",
+      "id": "ISSUE-001"
+    },
+    {
+      "rule_code": "HJT-PK-002",
+      "rule_name": "停车位有效净宽审查",
+      "severity": "critical",
+      "category": "货值保护",
+      "discipline": "建筑",
+      "clause": "住宅项目车位销售质控规则：扣除柱、消防箱等障碍后净宽不应小于 2400 mm。",
+      "object_id": "parking-01",
+      "object_label": "车位 B-128",
+      "sheet": "地下车库平面图",
+      "bbox": {
+        "x": 880,
+        "y": 205,
+        "w": 88,
+        "h": 190
+      },
+      "coordinate": {
+        "x": 88000,
+        "y": 20500
+      },
+      "evidence": "车位扣除柱、消火栓等障碍后的净宽为 2150 mm，小于 2400 mm。",
+      "suggestion": "复核柱网和设备箱位置，保证销售车位满足净宽要求。",
+      "estimated_cost_yuan": 180000,
+      "confidence": 0.91,
+      "review_status": "pending",
+      "responsible_role": "建筑专业负责人",
+      "cad_layer": "A-PARKING",
+      "source": "AI 自动审查",
+      "plain_language": "车位被柱或设备挤占，实际停车宽度不够。",
+      "why_it_matters": "这类问题会直接影响车位销售价值，施工后很难低成本修正。 本样例预计可避免约 180,000 元影响。",
+      "before_state": "扣除障碍后净宽不足，车位可能无法正常销售。",
+      "after_state": "调整柱网或设备位置后，车位净宽满足销售要求。",
+      "visual_hint": "看地下车库区域的橙色车位和红色风险框。",
+      "id": "ISSUE-002"
+    },
+    {
+      "rule_code": "HJT-FR-003",
+      "rule_name": "消火栓门扇遮挡审查",
+      "severity": "critical",
+      "category": "消防安全",
+      "discipline": "消防",
+      "clause": "建筑消防设施可达性规则：门扇开启后不得遮挡消火栓箱。",
+      "object_id": "hydrant-01",
+      "object_label": "消火栓箱",
+      "sheet": "二层平面图",
+      "bbox": {
+        "x": 725,
+        "y": 324,
+        "w": 46,
+        "h": 38
+      },
+      "coordinate": {
+        "x": 72500,
+        "y": 32400
+      },
+      "evidence": "门扇开启后与消火栓净距约 160 mm，存在遮挡风险。",
+      "suggestion": "调整门开启方向、消火栓位置或门洞偏移，确保消防设施可达。",
+      "estimated_cost_yuan": 25000,
+      "confidence": 0.93,
+      "review_status": "pending",
+      "responsible_role": "消防专业负责人",
+      "cad_layer": "F-HYDRANT",
+      "source": "AI 自动审查",
+      "plain_language": "门打开后会挡住消火栓，紧急情况下取用不顺畅。",
+      "why_it_matters": "消防设施可达性属于高优先级安全问题，必须在施工前消除。 本样例预计可避免约 25,000 元影响。",
+      "before_state": "门扇开启扫过消火栓箱，形成遮挡。",
+      "after_state": "调整门向或消火栓位置，保证消防设施随时可达。",
+      "visual_hint": "看核心筒附近门与消火栓之间的关系线。",
+      "id": "ISSUE-003"
+    },
+    {
+      "rule_code": "HJT-QA-004",
+      "rule_name": "卫生间与卧室竖向叠置风险",
+      "severity": "high",
+      "category": "客诉风险",
+      "discipline": "建筑",
+      "clause": "住宅品质管控规则：卫生间不宜布置在下层卧室床头上方。",
+      "object_id": "bath-01",
+      "object_label": "卫生间湿区",
+      "sheet": "二层平面图",
+      "bbox": {
+        "x": 405,
+        "y": 412,
+        "w": 88,
+        "h": 92
+      },
+      "coordinate": {
+        "x": 40500,
+        "y": 41200
+      },
+      "evidence": "卫生间与下层卧室存在竖向叠置或床头相邻的客诉风险。",
+      "suggestion": "调整卫生间平面位置，或补充降板、防水、隔声与销售风险说明。",
+      "estimated_cost_yuan": 60000,
+      "confidence": 0.89,
+      "review_status": "pending",
+      "responsible_role": "建筑专业负责人",
+      "cad_layer": "A-ROOM-WET",
+      "source": "AI 自动审查",
+      "plain_language": "卫生间压在卧室床头上方，容易引发渗漏、噪声和客诉。",
+      "why_it_matters": "这是业主交付体验非常敏感的问题，前期调整比后期解释更有效。 本样例预计可避免约 60,000 元影响。",
+      "before_state": "湿区与下层卧室形成不利叠置。",
+      "after_state": "湿区位置调整，或补充可靠防水隔声构造。",
+      "visual_hint": "看卫生间湿区与卧室之间的竖向叠置标注。",
+      "id": "ISSUE-004"
+    },
+    {
+      "rule_code": "HJT-QA-005",
+      "rule_name": "电梯门正对入户门风险",
+      "severity": "medium",
+      "category": "交付体验",
+      "discipline": "建筑",
+      "clause": "住宅交付体验规则：电梯门不宜与入户门形成直接正对关系。",
+      "object_id": "elevator-door-01",
+      "object_label": "电梯门",
+      "sheet": "二层平面图",
+      "bbox": {
+        "x": 645,
+        "y": 266,
+        "w": 52,
+        "h": 22
+      },
+      "coordinate": {
+        "x": 64500,
+        "y": 26600
+      },
+      "evidence": "电梯门与住户入户门形成正对关系，可能引发交付体验争议。",
+      "suggestion": "调整入户门朝向、设置玄关遮挡，或优化核心筒与户门关系。",
+      "estimated_cost_yuan": 45000,
+      "confidence": 0.92,
+      "review_status": "pending",
+      "responsible_role": "建筑专业负责人",
+      "cad_layer": "A-CORE",
+      "source": "AI 自动审查",
+      "plain_language": "电梯门正对入户门，住户体验和销售观感较差。",
+      "why_it_matters": "这类问题不是结构安全问题，但非常容易在交付阶段变成投诉点。 本样例预计可避免约 45,000 元影响。",
+      "before_state": "电梯门与入户门形成直接对冲。",
+      "after_state": "通过门向、玄关或核心筒布局优化改善体验。",
+      "visual_hint": "看核心筒区域两扇门之间的相对方向。",
+      "id": "ISSUE-005"
+    },
+    {
+      "rule_code": "HJT-ST-006",
+      "rule_name": "梁下净高不足审查",
+      "severity": "high",
+      "category": "错碰缺",
+      "discipline": "结构/机电",
+      "clause": "综合净高控制规则：主要通行空间梁下净高不应低于 2200 mm。",
+      "object_id": "beam-01",
+      "object_label": "梁 KL-12",
+      "sheet": "地下车库综合图",
+      "bbox": {
+        "x": 835,
+        "y": 440,
+        "w": 280,
+        "h": 26
+      },
+      "coordinate": {
+        "x": 83500,
+        "y": 44000
+      },
+      "evidence": "梁下净高约 2050 mm，低于控制值 2200 mm。",
+      "suggestion": "联动结构专业复核梁高、标高和机电管线综合排布。",
+      "estimated_cost_yuan": 80000,
+      "confidence": 0.88,
+      "review_status": "pending",
+      "responsible_role": "结构/机电负责人",
+      "cad_layer": "S-BEAM",
+      "source": "AI 自动审查",
+      "plain_language": "梁下净高不够，后期可能压低通行空间或与机电管线冲突。",
+      "why_it_matters": "结构和机电错碰会造成现场返工，且经常牵连多个专业。 本样例预计可避免约 80,000 元影响。",
+      "before_state": "梁高和管线综合后净高不足。",
+      "after_state": "结构、机电协同优化后保留足够通行净高。",
+      "visual_hint": "看地下车库综合图中的红色梁高风险带。",
+      "id": "ISSUE-006"
+    },
+    {
+      "rule_code": "HJT-CV-007",
+      "rule_name": "小样本构件识别置信度复核",
+      "severity": "low",
+      "category": "主动学习",
+      "discipline": "算法质控",
+      "clause": "模型质量闭环规则：低置信度构件应进入人工确认和样本回流。",
+      "object_id": "shower-01",
+      "object_label": "淋浴器变体 17",
+      "sheet": "二层平面图",
+      "bbox": {
+        "x": 462,
+        "y": 447,
+        "w": 26,
+        "h": 26
+      },
+      "coordinate": {
+        "x": 46200,
+        "y": 44700
+      },
+      "evidence": "淋浴器符号识别置信度 0.78，低于复核阈值 0.82。",
+      "suggestion": "加入人工确认队列，样本回流至小样本构件识别数据集。",
+      "estimated_cost_yuan": 0,
+      "confidence": 0.78,
+      "review_status": "pending",
+      "responsible_role": "算法质控工程师",
+      "cad_layer": "A-SANITARY",
+      "source": "AI 自动审查",
+      "plain_language": "AI 识别到一个不常见的淋浴器画法，需要人工确认后回流训练。",
+      "why_it_matters": "这展示了系统处理小样本、多画法构件的能力，也展示了主动学习闭环。",
+      "before_state": "符号画法罕见，模型置信度较低。",
+      "after_state": "人工确认后沉淀为样本，下次识别更稳定。",
+      "visual_hint": "看卫生间内绿色小构件和低置信度提示。",
+      "id": "ISSUE-007"
+    }
+  ],
+  "summary": {
+    "issue_count": 7,
+    "critical_count": 2,
+    "high_count": 3,
+    "medium_count": 1,
+    "low_count": 1,
+    "severity_counts": {
+      "high": 3,
+      "critical": 2,
+      "medium": 1,
+      "low": 1
+    },
+    "category_counts": {
+      "功能与维护": 1,
+      "货值保护": 1,
+      "消防安全": 1,
+      "客诉风险": 1,
+      "交付体验": 1,
+      "错碰缺": 1,
+      "主动学习": 1
+    },
+    "estimated_saving_yuan": 402000,
+    "review_time_minutes": 38,
+    "manual_time_hours_baseline": 168
+  },
+  "objects": {
+    "spaces": [
+      {
+        "id": "space-living",
+        "type": "living_room",
+        "label": "起居室",
+        "x": 78,
+        "y": 115,
+        "w": 265,
+        "h": 230
+      },
+      {
+        "id": "space-bedroom-1",
+        "type": "bedroom",
+        "label": "卧室 A",
+        "x": 78,
+        "y": 380,
+        "w": 255,
+        "h": 205
+      },
+      {
+        "id": "space-bathroom",
+        "type": "bathroom",
+        "label": "卫生间",
+        "x": 380,
+        "y": 390,
+        "w": 150,
+        "h": 165
+      },
+      {
+        "id": "space-core",
+        "type": "core",
+        "label": "核心筒",
+        "x": 575,
+        "y": 155,
+        "w": 210,
+        "h": 250
+      },
+      {
+        "id": "space-garage",
+        "type": "garage",
+        "label": "地下车库局部",
+        "x": 845,
+        "y": 130,
+        "w": 260,
+        "h": 455
+      }
+    ],
+    "elements": [
+      {
+        "id": "window-01",
+        "type": "window",
+        "label": "可开启窗",
+        "x": 80,
+        "y": 96,
+        "w": 135,
+        "h": 16,
+        "sheet": "二层平面图",
+        "layer": "A-WINDOW"
+      },
+      {
+        "id": "ac-01",
+        "type": "air_conditioner",
+        "label": "空调机位",
+        "x": 365,
+        "y": 112,
+        "w": 54,
+        "h": 46,
+        "sheet": "二层平面图",
+        "distance_to_window_mm": 1320,
+        "estimated_rework_cost_yuan": 12000,
+        "cad_x": 304920,
+        "cad_y": 178511,
+        "confidence": 0.94,
+        "layer": "A-EQUIP-AC"
+      },
+      {
+        "id": "door-01",
+        "type": "door",
+        "label": "户内门",
+        "x": 325,
+        "y": 438,
+        "w": 58,
+        "h": 18,
+        "sheet": "二层平面图",
+        "layer": "A-DOOR"
+      },
+      {
+        "id": "bath-01",
+        "type": "bathroom",
+        "label": "卫生间湿区",
+        "x": 405,
+        "y": 412,
+        "w": 88,
+        "h": 92,
+        "sheet": "二层平面图",
+        "over_space_type_below": "bedroom",
+        "bed_head_alignment": true,
+        "estimated_complaint_cost_yuan": 60000,
+        "confidence": 0.89,
+        "layer": "A-ROOM-WET"
+      },
+      {
+        "id": "shower-01",
+        "type": "shower",
+        "label": "淋浴器变体 17",
+        "x": 462,
+        "y": 447,
+        "w": 26,
+        "h": 26,
+        "sheet": "二层平面图",
+        "variant_index": 17,
+        "confidence": 0.78,
+        "layer": "A-SANITARY"
+      },
+      {
+        "id": "entry-door-01",
+        "type": "entry_door",
+        "label": "入户门",
+        "x": 532,
+        "y": 265,
+        "w": 45,
+        "h": 85,
+        "sheet": "二层平面图",
+        "layer": "A-DOOR"
+      },
+      {
+        "id": "elevator-door-01",
+        "type": "elevator_door",
+        "label": "电梯门",
+        "x": 645,
+        "y": 266,
+        "w": 52,
+        "h": 22,
+        "sheet": "二层平面图",
+        "faces_entry_door": true,
+        "estimated_complaint_cost_yuan": 45000,
+        "confidence": 0.92,
+        "layer": "A-CORE"
+      },
+      {
+        "id": "hydrant-01",
+        "type": "hydrant",
+        "label": "消火栓箱",
+        "x": 725,
+        "y": 324,
+        "w": 46,
+        "h": 38,
+        "sheet": "二层平面图",
+        "door_swing_clearance_mm": 160,
+        "blocked_by_door": true,
+        "estimated_rework_cost_yuan": 25000,
+        "confidence": 0.93,
+        "layer": "F-HYDRANT"
+      },
+      {
+        "id": "parking-01",
+        "type": "parking_stall",
+        "label": "车位 B-128",
+        "x": 880,
+        "y": 205,
+        "w": 88,
+        "h": 190,
+        "sheet": "地下车库平面图",
+        "net_width_mm": 2150,
+        "estimated_asset_loss_yuan": 180000,
+        "confidence": 0.91,
+        "layer": "A-PARKING"
+      },
+      {
+        "id": "parking-02",
+        "type": "parking_stall",
+        "label": "车位 B-129",
+        "x": 990,
+        "y": 205,
+        "w": 88,
+        "h": 190,
+        "sheet": "地下车库平面图",
+        "net_width_mm": 2480,
+        "estimated_asset_loss_yuan": 0,
+        "confidence": 0.92,
+        "layer": "A-PARKING"
+      },
+      {
+        "id": "beam-01",
+        "type": "beam",
+        "label": "梁 KL-12",
+        "x": 835,
+        "y": 440,
+        "w": 280,
+        "h": 26,
+        "sheet": "地下车库综合图",
+        "clear_height_mm": 2050,
+        "estimated_rework_cost_yuan": 80000,
+        "confidence": 0.88,
+        "layer": "S-BEAM"
+      },
+      {
+        "id": "sprinkler-01",
+        "type": "sprinkler",
+        "label": "喷淋头",
+        "x": 980,
+        "y": 500,
+        "w": 22,
+        "h": 22,
+        "sheet": "地下车库喷淋图",
+        "confidence": 0.9,
+        "layer": "M-SPRINKLER"
+      }
+    ],
+    "detections": [
+      {
+        "id": "window-01",
+        "type": "window",
+        "label": "可开启窗",
+        "bbox": {
+          "x": 80,
+          "y": 96,
+          "w": 135,
+          "h": 16
+        },
+        "confidence": 0.96,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "ac-01",
+        "type": "air_conditioner",
+        "label": "空调机位",
+        "bbox": {
+          "x": 365,
+          "y": 112,
+          "w": 54,
+          "h": 46
+        },
+        "confidence": 0.94,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "door-01",
+        "type": "door",
+        "label": "户内门",
+        "bbox": {
+          "x": 325,
+          "y": 438,
+          "w": 58,
+          "h": 18
+        },
+        "confidence": 0.95,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "bath-01",
+        "type": "bathroom",
+        "label": "卫生间湿区",
+        "bbox": {
+          "x": 405,
+          "y": 412,
+          "w": 88,
+          "h": 92
+        },
+        "confidence": 0.89,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "shower-01",
+        "type": "shower",
+        "label": "淋浴器变体 17",
+        "bbox": {
+          "x": 462,
+          "y": 447,
+          "w": 26,
+          "h": 26
+        },
+        "confidence": 0.78,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "entry-door-01",
+        "type": "entry_door",
+        "label": "入户门",
+        "bbox": {
+          "x": 532,
+          "y": 265,
+          "w": 45,
+          "h": 85
+        },
+        "confidence": 0.86,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "elevator-door-01",
+        "type": "elevator_door",
+        "label": "电梯门",
+        "bbox": {
+          "x": 645,
+          "y": 266,
+          "w": 52,
+          "h": 22
+        },
+        "confidence": 0.92,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "hydrant-01",
+        "type": "hydrant",
+        "label": "消火栓箱",
+        "bbox": {
+          "x": 725,
+          "y": 324,
+          "w": 46,
+          "h": 38
+        },
+        "confidence": 0.93,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "parking-01",
+        "type": "parking_stall",
+        "label": "车位 B-128",
+        "bbox": {
+          "x": 880,
+          "y": 205,
+          "w": 88,
+          "h": 190
+        },
+        "confidence": 0.91,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "parking-02",
+        "type": "parking_stall",
+        "label": "车位 B-129",
+        "bbox": {
+          "x": 990,
+          "y": 205,
+          "w": 88,
+          "h": 190
+        },
+        "confidence": 0.92,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "beam-01",
+        "type": "beam",
+        "label": "梁 KL-12",
+        "bbox": {
+          "x": 835,
+          "y": 440,
+          "w": 280,
+          "h": 26
+        },
+        "confidence": 0.88,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "sprinkler-01",
+        "type": "sprinkler",
+        "label": "喷淋头",
+        "bbox": {
+          "x": 980,
+          "y": 500,
+          "w": 22,
+          "h": 22
+        },
+        "confidence": 0.9,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "space-living",
+        "type": "living_room",
+        "label": "起居室",
+        "bbox": {
+          "x": 78,
+          "y": 115,
+          "w": 265,
+          "h": 230
+        },
+        "confidence": 0.86,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "space-bedroom-1",
+        "type": "bedroom",
+        "label": "卧室 A",
+        "bbox": {
+          "x": 78,
+          "y": 380,
+          "w": 255,
+          "h": 205
+        },
+        "confidence": 0.86,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "space-bathroom",
+        "type": "bathroom",
+        "label": "卫生间",
+        "bbox": {
+          "x": 380,
+          "y": 390,
+          "w": 150,
+          "h": 165
+        },
+        "confidence": 0.89,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "space-core",
+        "type": "core",
+        "label": "核心筒",
+        "bbox": {
+          "x": 575,
+          "y": 155,
+          "w": 210,
+          "h": 250
+        },
+        "confidence": 0.86,
+        "source": "mock-cv-detector"
+      },
+      {
+        "id": "space-garage",
+        "type": "garage",
+        "label": "地下车库局部",
+        "bbox": {
+          "x": 845,
+          "y": 130,
+          "w": 260,
+          "h": 455
+        },
+        "confidence": 0.86,
+        "source": "mock-cv-detector"
+      }
+    ],
+    "relations": [
+      {
+        "from": "bath-01",
+        "to": "space-bathroom",
+        "relation": "inside"
+      },
+      {
+        "from": "shower-01",
+        "to": "space-bathroom",
+        "relation": "inside"
+      },
+      {
+        "from": "elevator-door-01",
+        "to": "space-core",
+        "relation": "inside"
+      },
+      {
+        "from": "hydrant-01",
+        "to": "space-core",
+        "relation": "inside"
+      },
+      {
+        "from": "parking-01",
+        "to": "space-garage",
+        "relation": "inside"
+      },
+      {
+        "from": "parking-02",
+        "to": "space-garage",
+        "relation": "inside"
+      },
+      {
+        "from": "beam-01",
+        "to": "space-garage",
+        "relation": "inside"
+      },
+      {
+        "from": "sprinkler-01",
+        "to": "space-garage",
+        "relation": "inside"
+      },
+      {
+        "from": "elevator-door-01",
+        "to": "entry-door-01",
+        "relation": "faces"
+      },
+      {
+        "from": "bath-01",
+        "to": "space-bedroom-1",
+        "relation": "overlaps_below"
+      },
+      {
+        "from": "hydrant-01",
+        "to": "entry-door-01",
+        "relation": "blocked_by_swing"
+      },
+      {
+        "from": "ac-01",
+        "to": "window-01",
+        "relation": "far_from"
+      }
+    ]
+  },
+  "report_markdown": "# 慧建图灵 AI 建筑施工图智能审查与质控平台 智能审图报告\n\n- 报告编号: HJT-20260616031831\n- 图纸: 慧建图灵住宅二层平面图样例\n- 问题总数: 7\n- 预计避免损失: 402000 元\n\n## 问题清单\n### ISSUE-001 空调机位靠窗可维护性审查\n- 风险等级: high\n- 审查依据: 企业住宅设计红线：空调机位应具备可维护通道，距离可开启窗不宜过远。\n- 证据: 空调机位距可开启窗约 1320 mm，超过建议阈值 900 mm。\n- 建议: 将空调机位调整至靠近窗侧，或补充可维护通道与排水组织说明。\n\n### ISSUE-002 停车位有效净宽审查\n- 风险等级: critical\n- 审查依据: 住宅项目车位销售质控规则：扣除柱、消防箱等障碍后净宽不应小于 2400 mm。\n- 证据: 车位扣除柱、消火栓等障碍后的净宽为 2150 mm，小于 2400 mm。\n- 建议: 复核柱网和设备箱位置，保证销售车位满足净宽要求。\n\n### ISSUE-003 消火栓门扇遮挡审查\n- 风险等级: critical\n- 审查依据: 建筑消防设施可达性规则：门扇开启后不得遮挡消火栓箱。\n- 证据: 门扇开启后与消火栓净距约 160 mm，存在遮挡风险。\n- 建议: 调整门开启方向、消火栓位置或门洞偏移，确保消防设施可达。\n\n### ISSUE-004 卫生间与卧室竖向叠置风险\n- 风险等级: high\n- 审查依据: 住宅品质管控规则：卫生间不宜布置在下层卧室床头上方。\n- 证据: 卫生间与下层卧室存在竖向叠置或床头相邻的客诉风险。\n- 建议: 调整卫生间平面位置，或补充降板、防水、隔声与销售风险说明。\n\n### ISSUE-005 电梯门正对入户门风险\n- 风险等级: medium\n- 审查依据: 住宅交付体验规则：电梯门不宜与入户门形成直接正对关系。\n- 证据: 电梯门与住户入户门形成正对关系，可能引发交付体验争议。\n- 建议: 调整入户门朝向、设置玄关遮挡，或优化核心筒与户门关系。\n\n### ISSUE-006 梁下净高不足审查\n- 风险等级: high\n- 审查依据: 综合净高控制规则：主要通行空间梁下净高不应低于 2200 mm。\n- 证据: 梁下净高约 2050 mm，低于控制值 2200 mm。\n- 建议: 联动结构专业复核梁高、标高和机电管线综合排布。\n\n### ISSUE-007 小样本构件识别置信度复核\n- 风险等级: low\n- 审查依据: 模型质量闭环规则：低置信度构件应进入人工确认和样本回流。\n- 证据: 淋浴器符号识别置信度 0.78，低于复核阈值 0.82。\n- 建议: 加入人工确认队列，样本回流至小样本构件识别数据集。\n"
+}
